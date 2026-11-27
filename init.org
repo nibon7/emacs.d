@@ -444,7 +444,7 @@ Notes:
 - You can toggle evil mode with C-z.
 
 *To use it, remove :tangle no from the beginning of the source code block.*
-#+begin_src emacs-lisp :tangle no
+#+begin_src emacs-lisp
     (use-package evil
       :hook (after-init . evil-mode)
       :init
