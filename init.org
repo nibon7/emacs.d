@@ -318,9 +318,9 @@ This code block is not tangled, it is just an example.
 *** Setting package repositories
 Like Linux distributions, Emacs uses repositories to manage its packages.
 #+begin_src emacs-lisp
-    (setq package-archives '(("melpa" . "https://melpa.org/packages/") ; Sets default package repositories
-                             ("elpa" . "https://elpa.gnu.org/packages/")
-                             ("nongnu" . "https://elpa.nongnu.org/nongnu/"))) ; For Eat Terminal
+    (setq package-archives '(("melpa" . "https://mirrors.ustc.edu.cn/elpa/melpa/"); Sets default package repositories
+                             ("elpa" . "https://mirrors.ustc.edu.cn/elpa/gnu/")
+                             ("nongnu" . "https://mirrors.ustc.edu.cn/elpa/nongnu/"))) ; For Eat Terminal
 #+end_src
 
 *** Package quickstart
