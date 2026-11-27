@@ -485,7 +485,8 @@ We use general because it gives:
 - a consistent and unified interface for managing keybinds.
 And it is also really customizable.
 
-Note: The Leader key is what you will press when you want to access your keybindings: C-SPC + .  Find file
+Note: In Evil normal, visual, and motion states, press Space to access the leader keybindings.
+For example, Space followed by . opens a file.
 #+begin_src emacs-lisp
     (defun start/open-init-file ()
       "Open init.org configuration file."
@@ -498,15 +499,13 @@ Note: The Leader key is what you will press when you want to access your keybind
       (load-file "~/.config/emacs/init.el"))
 
     (use-package general
-      ;; :after (evil) ; <- evil
+      :after evil
       :config
-      ;; (general-evil-setup) ; <- evil
-      ;; Set up 'C-SPC' as the leader key
+      (general-evil-setup)
+      ;; Set up Space as the leader key in Evil normal, visual, and motion states.
       (general-create-definer start/leader-keys
-        ;; :states '(normal insert visual motion emacs) ; <- evil
-        :keymaps 'override
-        :prefix "C-SPC"
-        :global-prefix "C-SPC") ; Set global leader key so we can access our keybindings from any state
+        :states '(normal visual motion)
+        :prefix "SPC")
 
       (start/leader-keys
         "." '(find-file :wk "Find file")
