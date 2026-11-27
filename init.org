@@ -19,6 +19,7 @@
   - [[#good-defaults][Good Defaults]]
 - [[#important-to-load-first][Important to load first]]
   - [[#evil-mode][Evil Mode]]
+  - [[#evil-surround][Evil Surround]]
   - [[#general-keybindings][General Keybindings]]
   - [[#undo][Undo]]
 - [[#appearance][Appearance]]
@@ -474,6 +475,15 @@ Notes:
       ;; Setting where to use evil-collection)
       (setq evil-collection-mode-list '(dired ibuffer magit corfu consult info (package-menu package) bookmark))
       (evil-collection-init))
+#+end_src
+
+** Evil Surround
+Add, change, and delete surrounding pairs with Vim-style `ys`, `cs`, and `ds` commands.
+#+begin_src emacs-lisp
+    (use-package evil-surround
+      :after evil
+      :config
+      (global-evil-surround-mode 1))
 #+end_src
 
 ** General Keybindings
