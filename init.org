@@ -565,9 +565,9 @@ Note: The Leader key is what you will press when you want to access your keybind
       (start/leader-keys
         "r" '(:ignore t :wk "Reload & Packages") ; To get more help use C-h commands (describe variable, function, etc.)
         ;; Mason.el
-        "r i" '(mason-install :wk "Mason install")
-        "r m" '(mason-manager :wk "Mason manager")
-        "r l" '(mason-update-all :wk "Mason update all")
+        ;; "r " '(mason-install :wk "Mason install")
+        ;; "r m" '(mason-manager :wk "Mason manager")
+        ;; "r l" '(mason-update-all :wk "Mason update all")
         ;; Package-menu-mode
         "r p" '(list-packages :wk "List packages")
         "r c" '(package-menu-clear-filter :wk "Package clear filters")
@@ -780,7 +780,7 @@ If you want to use LSP mode check out their [[https://emacs-lsp.github.io/lsp-mo
 Package manager for LSP, DAP, linters, and more for the Emacs Operating System.
 I waited so long for a package like this.
 If you plan to use something like LSP-mode don't forget to remove this.
-#+begin_src emacs-lisp
+#+begin_src emacs-lisp :tangle no
     (use-package mason
       :hook (after-init . mason-ensure))
 #+end_src
