@@ -51,6 +51,7 @@
   - [[#jinx][Jinx]]
 - [[#other-packages][Other packages]]
   - [[#consult][Consult]]
+  - [[#avy][Avy]]
   - [[#helpful][Helpful]]
   - [[#diminish][Diminish]]
   - [[#rainbow-delimiters][Rainbow Delimiters]]
@@ -517,6 +518,12 @@ For example, Space followed by . opens a file.
         ;; Projectile
         "p" '(projectile-command-map :wk "Projectile")
         "s p" '(projectile-discover-projects-in-search-path :wk "Search for projects"))
+
+      (start/leader-keys
+        "j" '(:ignore t :wk "Jump")
+        "j c" '(avy-goto-char-timer :wk "Jump to character")
+        "j w" '(avy-goto-word-1 :wk "Jump to word")
+        "j l" '(avy-goto-line :wk "Jump to line"))
 
       (start/leader-keys
         "d" '(:ignore t :wk "Buffers & Dired")
@@ -1262,6 +1269,15 @@ Check out their [[https://github.com/minad/consult][git repository]] for more aw
        ;;;; 5. No project support
       ;; (setq consult-project-function nil)
       )
+#+end_src
+
+** Avy
+Jump to visible text by displaying short labels for matching positions.
+#+begin_src emacs-lisp
+    (use-package avy
+      :commands (avy-goto-char-timer
+                 avy-goto-line
+                 avy-goto-word-1))
 #+end_src
 
 ** Helpful
