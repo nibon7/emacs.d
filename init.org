@@ -369,7 +369,7 @@ Only works with package.el.
       (scroll-bar-mode nil)       ; Disable the scroll bar
       (tool-bar-mode nil)         ; Disable the tool bar
 
-      ;;(inhibit-startup-screen t)  ; Disable welcome screen
+      (inhibit-startup-screen t)  ; Disable welcome screen
 
       (delete-selection-mode t)   ; Select text and delete it by typing.
       (electric-indent-mode nil)  ; Turn off the weird indenting that Emacs does by default.
