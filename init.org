@@ -377,7 +377,7 @@ Only works with package.el.
 
       (blink-cursor-mode nil)     ; Don't blink cursor
       (global-auto-revert-mode t) ; Automatically reload file and show changes if the file has changed
-      ;; (use-short-answers t)   ; Since Emacs 29, `yes-or-no-p' will use `y-or-n-p'
+      (use-short-answers t)   ; Since Emacs 29, `yes-or-no-p' will use `y-or-n-p'
 
       ;; (dired-kill-when-opening-new-dired-buffer t) ; Dired doesn't create new buffer
       ;; (dired-mouse-drag-files t) ; Enable Drag and Drop support in dired (Only works in X11)
