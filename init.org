@@ -509,6 +509,15 @@ For example, Space followed by . opens a file.
       (interactive)
       (load-file "~/.config/emacs/init.el"))
 
+    (defun start/stage-current-file ()
+      "Stage all changes in the current Git file."
+      (interactive)
+      (require 'magit)
+      (let ((file (magit-file-relative-name)))
+        (unless file
+          (user-error "Buffer is not visiting a Git file"))
+        (magit-stage-files (list file))))
+
     (use-package general
       :after evil
       :config
@@ -563,6 +572,21 @@ For example, Space followed by . opens a file.
         "e v" '(:ignore t :wk "Elisp")
         "e v b" '(eval-buffer :wk "Evaluate elisp in buffer")
         "e v r" '(eval-region :wk "Evaluate elisp in region"))
+
+      (start/leader-keys
+        "h" '(:ignore t :wk "Git hunk")
+        "h s" '(diff-hl-stage-dwim :wk "Stage hunk or selection")
+        "h r" '(diff-hl-revert-hunk :wk "Reset hunk")
+        "h S" '(start/stage-current-file :wk "Stage file")
+        "h R" '(vc-revert :wk "Reset file")
+        "h p" '(diff-hl-show-hunk :wk "Preview hunk")
+        "h b" '(magit-blame-addition :wk "Blame line")
+        "h d" '(diff-hl-diff-goto-hunk :wk "Diff against index")
+        "h D" '(diff-hl-diff-reference-goto-hunk :wk "Diff against reference")
+        "h m" '(diff-hl-mark-hunk :wk "Mark hunk")
+        "h n" '(diff-hl-next-hunk :wk "Next hunk")
+        "h N" '(diff-hl-previous-hunk :wk "Previous hunk")
+        "h u" '(diff-hl-unstage-file :wk "Unstage file"))
 
       (start/leader-keys
         "m" '(:ignore t :wk "Bookmarks & Registers")
@@ -1036,6 +1060,8 @@ Complete text-based user interface to Git.
 Highlights uncommitted changes on the left side of the window (area also known as the "gutter"), allows you to jump between and revert them selectively.
 #+begin_src emacs-lisp
     (use-package diff-hl
+      :custom
+      (diff-hl-ask-before-revert-hunk nil) ; Skip revert confirmation
       :hook ((dired-mode         . diff-hl-dired-mode-unless-remote)
              (magit-post-refresh . diff-hl-magit-post-refresh)
              (after-init . global-diff-hl-mode)))
