@@ -532,11 +532,23 @@ For example, Space followed by . opens a file.
         "," '(embark-act :wk "Embark act")
         "TAB" '(comment-line :wk "Comment lines")
         "c" '(eat :wk "Eat terminal")
-        "g" '(magit-status :wk "Magit status")
         "q" '(flymake-show-buffer-diagnostics :wk "Flymake buffer diagnostic")
         ;; Projectile
         "p" '(projectile-command-map :wk "Projectile")
         "s p" '(projectile-discover-projects-in-search-path :wk "Search for projects"))
+
+      (start/leader-keys
+        "g" '(:ignore t :wk "Git")
+        "g a" '(magit-commit-amend :wk "Amend commit")
+        "g c" '(magit-commit-create :wk "Create commit")
+        "g f" '(magit-file-dispatch :wk "File actions")
+        "g F" '(magit-fetch :wk "Fetch")
+        "g ?" '(magit-dispatch :wk "All commands")
+        "g l" '(magit-log-current :wk "Log")
+        "g P" '(magit-pull :wk "Pull")
+        "g p" '(magit-push :wk "Push")
+        "g s" '(magit-status :wk "Status")
+        "g t" '(magit-stash :wk "Stash"))
 
       (start/leader-keys
         "j" '(:ignore t :wk "Jump")
