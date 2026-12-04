@@ -404,6 +404,7 @@ Only works with package.el.
 
       (indent-tabs-mode nil) ; Only use spaces for indentation
       (tab-width 4)
+      (fill-column 72) ; Wrap text at 72 columns
       (sgml-basic-offset 4) ; Set Html mode indentation to 4
       (c-ts-mode-indent-offset 4) ; Fix weird indentation in c-ts (C, C++)
       (go-ts-mode-indent-offset 4) ; Fix weird indentation in go-ts
@@ -418,6 +419,7 @@ Only works with package.el.
       (prog-mode . hs-minor-mode) ; Enable folding hide/show globally
       ;; (prog-mode . display-fill-column-indicator-mode) ; Display line length indicator
       (prog-mode . whitespace-mode)
+      (text-mode . auto-fill-mode) ; Wrap text automatically in text-based buffers
       :config
       ;; Move customization variables to a separate file and load it, avoid filling up init.el with unnecessary variables
       (setq custom-file (locate-user-emacs-file "custom-vars.el"))
