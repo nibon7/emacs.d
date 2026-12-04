@@ -648,7 +648,14 @@ For example, Space followed by . opens a file.
       (start/leader-keys
         "t" '(:ignore t :wk "Toggle")
         "t t" '(visual-line-mode :wk "Toggle truncated lines (wrap)")
-        "t l" '(display-line-numbers-mode :wk "Toggle line numbers")))
+        "t l" '(display-line-numbers-mode :wk "Toggle line numbers"))
+
+      (start/leader-keys
+        "s" '(:ignore t :wk "Spell check")
+        "s c" '(jinx-correct :wk "Correct word at point")
+        "s d" '(jinx-languages :wk "Select dictionaries")
+        "s n" '(jinx-next :wk "Next misspelled word")
+        "s p" '(jinx-previous :wk "Previous misspelled word")))
 
     ;; Fix general.el leader key not working instantly in messages buffer with evil mode
     ;;(use-package emacs
@@ -1274,13 +1281,14 @@ Emacs Mini-Buffer Actions Rooted in Keymaps. Right click like menu for Emacs.
 
 ** Jinx
 Enchanted Spell Checker.
-Don't forget to add keybindings.
+The SPC s prefix provides correction, navigation, and dictionary commands.
 
 Jinx can cause performance problems in large markdown files.
-*To use it, remove :tangle no from the beginning of the source code block.*
-#+begin_src emacs-lisp :tangle no
+#+begin_src emacs-lisp
     (use-package jinx
-      :hook (after-init . global-jinx-mode))
+      :hook (after-init . global-jinx-mode)
+      :custom
+      (jinx-languages "en_US")) ; Match the installed Hunspell dictionary
 #+end_src
 
 * Other packages
