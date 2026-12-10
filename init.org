@@ -388,7 +388,7 @@ Only works with package.el.
 
       (recentf-mode t) ; Enable recent file mode
       ;; (context-menu-mode t) ; Right-click menu
-      ;; (savehist-mode t) ; Enables save history mode
+      (savehist-mode t) ; Enables save history mode
 
       ;; (global-visual-line-mode t)           ; Enable line wrapping (NOTE: breaks vundo)
       (global-display-line-numbers-mode t)  ; Display line numbers
