@@ -1140,7 +1140,7 @@ Due to technical details, not all Capfs can be merged successfully (e.g cape-fil
 Notes:
 - Be aware when adding Capfs (Completion-at-point-functions) to the list since each of the Capfs adds a small runtime cost.
 Read the [[https://github.com/minad/cape#configuration][configuration section]] in Cape's readme for more information.
-#+begin_src emacs-lisp
+#+begin_src emacs-lisp :tangle no
     (use-package yasnippet-capf :defer t)
 
     (defun start/setup-capfs ()
