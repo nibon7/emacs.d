@@ -411,7 +411,6 @@ Only works with package.el.
       (tab-width 4)
       (fill-column 72) ; Wrap text at 72 columns
       (sgml-basic-offset 4) ; Set Html mode indentation to 4
-      (c-ts-mode-indent-offset 4) ; Fix weird indentation in c-ts (C, C++)
       (go-ts-mode-indent-offset 4) ; Fix weird indentation in go-ts
 
       ;; (display-fill-column-indicator-column 80) ; Set line length indicator to 80 characters
@@ -996,6 +995,39 @@ For more: C-h i: g: (emacs)Modes
 
 Some programming languages require the installation of specific modes to fully integrate and function within Emacs.
 These packages are often necessary for features like syntax highlighting, code formatting, linting, and language-specific features.
+
+*** C / C++
+Use the Linux kernel indentation style for C and C++: an indentation
+step of 8 columns, hard tabs for leading indentation, and syntax-aware
+alignment for continuation lines.  Configure both `cc-mode` and the
+Tree-sitter variants because Emacs treats them as separate modes.
+#+begin_src emacs-lisp
+    (defun start/cc-mode-linux-style ()
+      "Use Linux kernel style in classic C/C++ buffers."
+      (c-set-style "linux")
+      (setq-local indent-tabs-mode t
+                  tab-width 8))
+
+    (defun start/c-ts-mode-linux-style ()
+      "Use Linux kernel style in Tree-sitter C/C++ buffers."
+      (setq-local c-ts-indent-offset 8)
+      (c-ts-mode-set-style 'linux)
+      (setq-local indent-tabs-mode t
+                  tab-width 8))
+
+    (with-eval-after-load 'cc-mode
+      (setq c-default-style '((c-mode . "linux")
+                              (c++-mode . "linux")
+                              (other . "gnu")))
+      (add-hook 'c-mode-hook #'start/cc-mode-linux-style)
+      (add-hook 'c++-mode-hook #'start/cc-mode-linux-style))
+
+    (with-eval-after-load 'c-ts-mode
+      (setq c-ts-indent-offset 8
+            c-ts-mode-indent-style 'linux)
+      (add-hook 'c-ts-mode-hook #'start/c-ts-mode-linux-style)
+      (add-hook 'c++-ts-mode-hook #'start/c-ts-mode-linux-style))
+#+end_src
 
 *** Lua mode
 Example, how to setup a language mode.
