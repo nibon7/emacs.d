@@ -726,8 +726,6 @@ It's useful if you don't use standard project structures (or there is none).
 #+begin_src emacs-lisp
     (use-package projectile
       :hook (after-init . projectile-mode)
-      :config
-      (projectile-mode)
       :custom
       ;; (projectile-auto-discover nil) ; Disable auto search for better startup times. Search with a keybind
       ;; (projectile-run-use-comint-mode t) ; Interactive run dialog when running projects inside emacs (like giving input)
