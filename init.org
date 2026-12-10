@@ -1040,7 +1040,7 @@ Much easier than org-tempo
 
 **** Org Superstar
 Prettify headings and plain lists in Org mode. Modern version of org-bullets.
-#+begin_src emacs-lisp
+#+begin_src emacs-lisp :tangle no
     (use-package org-superstar
       :after org
       :hook (org-mode . org-superstar-mode))
