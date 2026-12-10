@@ -537,13 +537,21 @@ For example, Space followed by . opens a file.
       (start/leader-keys
         "." '(find-file :wk "Find file")
         "," '(embark-act :wk "Embark act")
-        "TAB" '(comment-line :wk "Comment lines")
+        ";" '(comment-line :wk "Comment line or region")
         "c" '(eat :wk "Eat terminal")
         "f" '(apheleia-format-buffer :wk "Format buffer")
         "q" '(flymake-show-buffer-diagnostics :wk "Flymake buffer diagnostic")
         ;; Projectile
         "p" '(projectile-command-map :wk "Projectile")
         "s p" '(projectile-discover-projects-in-search-path :wk "Search for projects"))
+
+      (general-define-key
+       :states 'normal
+       "gcc" #'comment-line)
+
+      (general-define-key
+       :states 'visual
+       "gc" #'comment-line)
 
       (start/leader-keys
         "g" '(:ignore t :wk "Git")
