@@ -44,6 +44,7 @@
   - [[#magit][Magit]]
   - [[#diff-hl][Diff-hl]]
 - [[#completion][Completion]]
+  - [[#company][Company]]
   - [[#corfu][Corfu]]
   - [[#cape][Cape]]
   - [[#vertico-and-marginalia][Vertico and Marginalia]]
@@ -477,7 +478,7 @@ Notes:
       :after evil
       :config
       ;; Setting where to use evil-collection)
-      (setq evil-collection-mode-list '(dired ibuffer magit consult info (package-menu package) bookmark))
+      (setq evil-collection-mode-list '(dired ibuffer magit company consult info (package-menu package) bookmark))
       (evil-collection-init))
 #+end_src
 
@@ -1084,6 +1085,24 @@ Highlights uncommitted changes on the left side of the window (area also known a
 #+end_src
 
 * Completion
+** Company
+Company provides automatic in-buffer completion with a popup menu.
+It can consume Emacs' standard completion functions, including Eglot's
+language-server candidates.
+#+begin_src emacs-lisp
+    (use-package company
+      :hook (after-init . global-company-mode)
+      :custom
+      (company-minimum-prefix-length 2)    ; Start after typing two characters
+      (company-selection-wrap-around t)    ; Wrap from the last candidate to the first
+      (company-tooltip-align-annotations t)
+      (company-tooltip-limit 12)
+      (company-backends
+       '((company-capf :with company-yasnippet) ; Eglot and other CAPF sources plus snippets
+         company-dabbrev-code
+         company-dabbrev)))
+#+end_src
+
 ** Corfu
 Enhances in-buffer completion with a small completion popup.
 Corfu is a small package, which relies on the Emacs completion facilities and concentrates on providing a polished completion.
