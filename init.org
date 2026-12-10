@@ -1459,7 +1459,7 @@ Highlight TODO keywords.
 
 ** Indent-guide
 Show indentation.
-#+begin_src emacs-lisp
+#+begin_src emacs-lisp :tangle no
     (use-package indent-guide
       :hook
       (prog-mode . indent-guide-mode)
