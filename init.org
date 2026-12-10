@@ -386,7 +386,7 @@ Only works with package.el.
       ;; (dired-kill-when-opening-new-dired-buffer t) ; Dired doesn't create new buffer
       ;; (dired-mouse-drag-files t) ; Enable Drag and Drop support in dired (Only works in X11)
 
-      ;; (recentf-mode t) ; Enable recent file mode
+      (recentf-mode t) ; Enable recent file mode
       ;; (context-menu-mode t) ; Right-click menu
       ;; (savehist-mode t) ; Enables save history mode
 
