@@ -1046,6 +1046,17 @@ Prettify headings and plain lists in Org mode. Modern version of org-bullets.
       :hook (org-mode . org-superstar-mode))
 #+end_src
 
+**** Org Modern
+Apply modern styling to Org headings, tags, TODOs, timestamps, checkboxes,
+and blocks.
+#+begin_src emacs-lisp
+    (use-package org-modern
+      :after org
+      :custom
+      (org-modern-table nil) ; Leave tables in their native Org format
+      :hook (org-mode . org-modern-mode))
+#+end_src
+
 ** Terminal
 *** Eat
 Eat(Emulate A Terminal) is a terminal emulator within Emacs.
