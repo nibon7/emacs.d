@@ -637,13 +637,13 @@ For example, Space followed by . opens a file.
         "r r" '(start/reload-config :wk "Reload Emacs config"))
 
       (start/leader-keys
-        "s" '(:ignore t :wk "Search")
-        "s c" '(start/open-init-file :wk "Open init file")
-        "s f" '(consult-fd :wk "Search files with fd")
-        "s g" '(consult-ripgrep :wk "Search with ripgrep")
-        "s i" '(consult-imenu :wk "Search Imenu buffer locations") ; This one is really cool
-        "s l" '(consult-line :wk "Search line")
-        "s r" '(consult-recent-file :wk "Search recent files"))
+        "/" '(:ignore t :wk "Search")
+        "/ c" '(start/open-init-file :wk "Open init file")
+        "/ f" '(consult-fd :wk "Search files with fd")
+        "/ g" '(consult-ripgrep :wk "Search with ripgrep")
+        "/ i" '(consult-imenu :wk "Search Imenu buffer locations") ; This one is really cool
+        "/ l" '(consult-line :wk "Search line")
+        "/ r" '(consult-recent-file :wk "Search recent files"))
 
       (start/leader-keys
         "t" '(:ignore t :wk "Toggle")
