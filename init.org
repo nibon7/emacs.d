@@ -61,6 +61,7 @@
   - [[#rainbow-delimiters][Rainbow Delimiters]]
   - [[#hl-todo][Hl-todo]]
   - [[#indent-guide][Indent-guide]]
+  - [[#indent-bars][Indent-bars]]
   - [[#which-key][Which-Key]]
   - [[#ws-butler][Ws-butler]]
   - [[#esup][Esup]]
@@ -1465,6 +1466,16 @@ Show indentation.
       (prog-mode . indent-guide-mode)
       :config
       (setq indent-guide-char "│")) ; Set the character used for the indent guide.
+#+end_src
+
+** Indent-bars
+Fast indentation guides with optional depth-based styling.  It works in
+both graphical and terminal Emacs, and supports tab-based indentation.
+The `indent-guide` configuration above is kept as an untangled
+alternative.
+#+begin_src emacs-lisp
+    (use-package indent-bars
+      :hook (prog-mode . indent-bars-mode))
 #+end_src
 
 ** Which-Key
