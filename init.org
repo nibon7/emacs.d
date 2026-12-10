@@ -30,6 +30,7 @@
 - [[#development][Development]]
   - [[#projectile][Projectile]]
   - [[#eglot][Eglot]]
+  - [[#apheleia][Apheleia]]
   - [[#masonel][Mason.el]]
   - [[#yasnippet][Yasnippet]]
   - [[#snippy][Snippy]]
@@ -537,6 +538,7 @@ For example, Space followed by . opens a file.
         "," '(embark-act :wk "Embark act")
         "TAB" '(comment-line :wk "Comment lines")
         "c" '(eat :wk "Eat terminal")
+        "f" '(apheleia-format-buffer :wk "Format buffer")
         "q" '(flymake-show-buffer-diagnostics :wk "Flymake buffer diagnostic")
         ;; Projectile
         "p" '(projectile-command-map :wk "Projectile")
@@ -836,6 +838,13 @@ If you want to use LSP mode check out their [[https://emacs-lsp.github.io/lsp-mo
       ;;(add-to-list 'eglot-server-programs
       ;;             `(lua-mode . ("PATH_TO_THE_LSP_FOLDER/bin/lua-language-server" "-lsp"))) ; Adds our lua lsp server to eglot's server list
       )
+#+end_src
+
+** Apheleia
+Format the current buffer on demand with SPC f.
+#+begin_src emacs-lisp
+    (use-package apheleia
+      :commands (apheleia-format-buffer))
 #+end_src
 
 ** Mason.el
