@@ -477,7 +477,7 @@ Notes:
       :after evil
       :config
       ;; Setting where to use evil-collection)
-      (setq evil-collection-mode-list '(dired ibuffer magit corfu consult info (package-menu package) bookmark))
+      (setq evil-collection-mode-list '(dired ibuffer magit consult info (package-menu package) bookmark))
       (evil-collection-init))
 #+end_src
 
@@ -848,18 +848,18 @@ To use it write out the full keyword (or use autocompletion) and press Tab.
       ;; (yas-key-syntaxes '("w_" "w_." "^ ")) ; Fixes prefixes that have characters like: !,@ etc.
       :hook (prog-mode . yas-minor-mode))
 
-    (defun start/corfu-yas-tab-handler ()
-      "Prioritize corfu over yasnippet when yasnippet is active."
-      (interactive)
-      ;; There is no direct way to get if corfu is currently displayed so we watch the completion index
-      (if (> corfu--index -1)
-          (corfu-complete)
-        (yas-next-field-or-maybe-expand)))
-    (use-package emacs
-      :after (yasnippet corfu)
-      :bind
-      (:map yas-keymap
-            ("TAB" . start/corfu-yas-tab-handler)))
+    ;; (defun start/corfu-yas-tab-handler ()
+    ;;   "Prioritize corfu over yasnippet when yasnippet is active."
+    ;;   (interactive)
+    ;;   ;; There is no direct way to get if corfu is currently displayed so we watch the completion index
+    ;;   (if (> corfu--index -1)
+    ;;       (corfu-complete)
+    ;;     (yas-next-field-or-maybe-expand)))
+    ;; (use-package emacs
+    ;;   :after (yasnippet corfu)
+    ;;   :bind
+    ;;   (:map yas-keymap
+    ;;         ("TAB" . start/corfu-yas-tab-handler)))
 #+end_src
 
 ** Snippy
@@ -1090,7 +1090,7 @@ Corfu is a small package, which relies on the Emacs completion facilities and co
 For more configuration options check out their [[https://github.com/minad/corfu][git repository]].
 Notes:
 - To enter Orderless field separator, use M-SPC.
-#+begin_src emacs-lisp
+#+begin_src emacs-lisp :tangle no
     (use-package corfu
       ;; Optional customizations
       :custom
