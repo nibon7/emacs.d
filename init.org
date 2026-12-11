@@ -1098,7 +1098,7 @@ We setup eat with eshell, if you want to use bash, zsh etc., check out their git
 
 If you want a faster and more responsive terminal emulator try out vterm or ghostel.
 Ghostel is currently the fastest one I've found. It's nearly as fast as a native terminal.
-#+begin_src emacs-lisp
+#+begin_src emacs-lisp :tangle no
     (use-package eat
       :defer t
       :hook ('eshell-load-hook #'eat-eshell-mode))
