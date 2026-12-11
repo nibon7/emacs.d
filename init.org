@@ -394,7 +394,7 @@ Only works with package.el.
       ;; (global-visual-line-mode t)           ; Enable line wrapping (NOTE: breaks vundo)
       (global-display-line-numbers-mode t)  ; Display line numbers
       ;; (display-line-numbers-type 'relative) ; Relative line numbers
-      (global-hl-line-mode t)               ; Highlight current line
+      ;; (global-hl-line-mode t)               ; Highlight current line
       (column-number-mode t)                ; Display the current column in the mode line
 
       (native-comp-async-report-warnings-errors 'silent) ; Don't show native comp errors
